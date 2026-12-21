@@ -334,8 +334,7 @@ def build_legal(cfg):
     try:
         import markdown
     except ImportError:
-        print("legal pages skipped: pip install markdown")
-        return {}
+        raise SystemExit("legal pages need the markdown package: pip install markdown (legal.json left unchanged)")
     out = {}
     for slug, fn, title in LEGAL:
         p = HERE / "governance" / fn
